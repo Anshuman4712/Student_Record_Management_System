@@ -1,0 +1,139 @@
+<!DOCTYPE>
+<html>
+    <head>
+        <title>Document</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <style>
+            *{
+                margin:0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial;
+            }
+            body{
+                background-color: #f4f6f8;
+                color: #333; 
+            }
+            .table_container{
+                max-width: 1200px;
+                background-color: #fff;
+                margin: 30px auto;
+                padding: 25px;
+                border-radius: 12px;
+                box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            }
+            h2{
+                text-align: center;
+                margin-bottom: 20px;
+                border-bottom: 1px solid #333;
+                text-transform: uppercase;
+            }
+            th,td{
+                padding: 12px 8px;
+                text-align: center;
+                border-bottom: 1px solid #ddd;
+            }
+            table{
+                width:100%;
+                border-collapse: collapse;               
+            }
+            th{
+                background-color: #3498bd;
+                color: white;
+            }
+            th: hover{
+                background-color: #f1f9ff;
+            }
+            img{
+                height: 60px;
+                width:60px;
+                border-radius: 50%;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+            .back{
+    font-weight:bold;
+    position:fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #2563eb;
+    color: white;
+    padding:12px 20px;
+    border-radius:50px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.edit_btn{
+    background-color: green;
+    color:white;
+    text-decoration:none;
+    padding: 8px 10px;
+    border-radius:10px;
+    position: relative;
+    right: 20px;
+    top: 8px;
+}
+.edit_btn:hover{
+    background-color: darkgreen;
+}
+.del_btn{
+    background-color: red;
+    color:white;
+    text-decoration:none;
+    padding:8px 10px;
+    border-radius:10px;
+    position: relative;
+    left: 30px;
+    top: -10px;
+}
+        </style>
+
+    </head>
+    <body>
+        <div class="table_container">
+            <h2>View Students</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>College</th>
+                        <th>City</th>
+                        <th>Join Date</th>
+                        <th>Total Fees</th>
+                        <th>Paid Fees</th>
+                        <th>Left Fees</th>
+                        <th>contact</th>
+                        <th>Technology</th>
+                        <th>Image</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                {% for i in data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.email }}</td>
+                    <td>{{ i.college }}</td>
+                    <td>{{ i.city }}</td>
+                    <td>{{ i.jdate }}</td>
+                    <td>{{ i.tfee }}</td>
+                    <td>{{ i.pfee }}</td>
+                    <td>{{ i.lfee }}</td>
+                    <td>{{ i.phone }}</td>
+                    <td>{{ i.technology }}</td>
+                    <td><img src="{{i.img.url}}"></td>
+                    <td>
+                        <a href="{% url 'edit_student' i.id %}" class="edit_btn"><i class="fa-solid fa-pen-to-square fa-lg"></i></a>
+                        <a href="{% url 'del_student' i.id %}" onclick="return confirm('Are You Sure you want to delete data? ')" class="del_btn"><i class="fa-solid fa-trash fa-lg"></i></a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+            <a href="{% url 'AdminHome' %}" class="back"> Back To Dashboard</a>
+
+
+    </body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Document</title> 
+        <style>
+            table{
+                border-collapse:collapse;
+            }
+            th{
+                width: 100px;
+                font-size:16px;
+                color: #444;
+            }
+            td{
+                padding:12px;
+            }
+            input{
+                width:80%;
+                padding:12px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                outline: none;
+            }
+            input:hover{
+                border-color: #ff6600;
+            }
+            .back{
+    font-weight:bold;
+    position:fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #2563eb;
+    color: white;
+    padding:12px 20px;
+    border-radius:50px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+        </style>
+    </head>
+<body>
+    <form method="POST" enctype="multipart/form-data">
+        <table width="100%" cellpadding="12" border="2">
+            <tr>
+                <td align="center" colspan="2">
+                    {% if student.image %}
+                    <img src="{{student.image.url}}" width="140px" height="140px" style="border-radius:50px ; border:4px solid #ff6600;">
+
+                    <br><br>
+                    <input type="" name="image">
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th align="left">Full Name</th>
+                <td><input type="text" name="fname" value="{{student.name}}"></td>
+            </tr>
+
+            <tr>
+                <th align="left">Email</th>
+                <td><input type="email" name="email" value="{{student.email}}"></td>
+            </tr>
+
+            <tr>
+                <th align="left">City</th>
+                <td><input type="text" name="city" value="{{student.city}}"></td>
+            </tr>
+
+            <tr>
+                <th align="left">Phone</th>
+                <td><input type="text" name="phone" value="{{student.phone}}"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit">Upadate Profile</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+    <a href="{% url 'AdminHome' %}" class="back"> Back To Dashboard</a>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE>
+<html>
+    <head>
+        <title>Document</title>
+        <style>
+            body{
+                background:#f3f4f6;
+                min-height: 100vh;
+                display:flex;
+                align-items:center;
+                padding:30px;
+                flex-direction: column;
+            }
+            *{
+                margin:0;
+                padding:0;
+                box-sizing:border-box;
+                font-family: Arial, sans-serif;
+            }
+            .form-box{
+                 width:420px;
+                text-align:left;
+                border:2px solid #3b82f6;
+                border-radius:15px;
+                border-shadow:0 10px 25px rgba(0,0,0,0.2);
+                text-align:left;
+                padding:30px;
+                background: #fff;
+                margin:20px auto;
+            }
+            h2{
+                color:red;
+                text-align:center;
+                margin-bottom:20px;
+            }lable{
+                display:block;
+                margin-bottom: 6px;
+                font-weight:600;
+            }
+            .input{
+                width:100%;
+                padding:10px;
+                border-radius: 12px;
+                border:1px solid #ccc;
+                outline:none;
+                transition:0.3s;
+            }
+            .btn-update{
+                padding:10px 20px;
+                border-radius:8px;
+                background-color: #3498bd;
+                color:white;
+                border:none;
+                text-align:center;
+                width:80%;
+                position:relative;   
+                left:40px;
+                top:60px;
+            }
+            .tech{
+                position:relative;
+                top: -35px;
+                padding: 5px 114px ;
+                border-radius: 12px;
+            }
+            h3{
+                position:relative;
+                top:-35px;
+            }
+            .back{
+    font-weight:bold;
+    position:fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #2563eb;
+    color: white;
+    padding:12px 20px;
+    border-radius:50px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+        </style> 
+    </head>
+<body>
+<div class="form-box" method="POST">
+    {% csrf_token %}
+    <div class="form-container">
+        <h2>Edit Student</h2>
+        <form >
+            <lable> Full Name</label>
+            <input type="text" name="fname" class="input" value={{data.name}}>
+
+            <lable> Email</label>
+            <input type="email" name="email" class="input" value={{data.email}}>
+
+            <lable>College</label>
+            <input type="text" name="college" class="input" value={{data.college}}>
+
+            <lable> City</label>
+            <input type="text" name="city" class="input" value={{data.city}}>
+
+            <lable> Join Date</label>
+            <input type="date" name="jdate" class="input" value={{data.jdate}}>
+
+            <lable> Total Fees</label>
+            <input type="text" name="tfee" class="input" value={{data.tfee}}>
+
+            <lable> Paid Fee</label>
+            <input type="text" name="pfee" class="input" value={{data.pfee}}>
+
+            <lable> Left Fee</label>
+            <input type="text" name="lfee" class="input" value={{data.lfee}}>
+
+            <lable> Phone</label>
+            <input type="number" name="phn" class="input" value={{data.phone}}>
+
+            <input type="submit" value="update" class="btn-update">
+            {% if data.technology == "python"%} 
+        <h3>Technology</h3>
+        <select name="technology" class="tech">
+            <option disable>select your course</option>
+            <option value="java">Java</option>
+            <option value="html">HTML</option>
+            <option value="python">Python</option>
+            <option value="css">CSS</option>
+        </select><br>
+            {% endif %}
+
+            {% if data.technology == "Java"%}
+        <h3>Technology</h3>
+        <select name="technology">
+            <option disable>select your course</option>
+            <option value="java">Java</option>
+            <option value="html">HTML</option>
+            <option value="python">Python</option>
+            <option value="css">CSS</option>
+        </select><br>
+            {% endif %}
+        
+        {% if data.technology == "HTML"%}
+        <h3>Technology</h3>
+        <select name="technology">
+            <option disable>select your course</option>
+            <option value="java">Java</option>
+            <option value="html">HTML</option>
+            <option value="python">Python</option>
+            <option value="css">CSS</option>
+        </select><br>
+            {% endif %}
+
+        {% if data.technology == "class"%}
+        <h3>Technology</h3>
+        <select name="technology">
+            <option disable>select your course</option>
+            <option value="java">Java</option>
+            <option value="html">HTML</option>
+            <option value="python">Python</option>
+            <option value="css">CSS</option>
+        </select><br>
+            {% endif %}
+        </form>
+        <a href="{% url 'AdminHome' %}" class="back"> Back To Dashboard</a>
+    </div>
+    {% if error == "no" %}
+    <script>
+        alter("data update successfully")
+        window.location ="{% url 'view_students' %}"
+
+    </script>
+
+    {% endif %}
+
+    {% if error == "yes" %}
+    <script>
+        alert("something went wrong")
+
+    </script>
+    {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add Student</title> 
+        <style>
+            *{
+                margin:0;
+                padding:0;
+                box-sizing:border-box;
+                font-family: Arial, sans-serif;
+            }
+            body{
+                background:linear-gradient(135deg, #e0eafc ,#cdfef3);
+                min-height:100vh;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                padding:30px;
+                flex-direction: column;
+            }
+            .container{
+                display:block;
+                width:10000px;
+                background:linear-gradient(135deg, #187de2 ,#34495e);
+                color: #fff;
+                padding:25px;
+                text-align:center;
+                font-size:35px;
+                font-weight:bold;
+                margin-bottom:20px;
+                margin-top:-30px;
+            }
+            .container h1{
+                margin:0;
+                color:white;
+                font-size:50px;
+            }
+            .details{
+                width:420px;
+                text-align:left;
+                border:2px solid #3b82f6;
+                border-radius:15px;
+                border-shadow:0 10px 25px rgba(0,0,0,0.2);
+                text-align:left;
+                padding:30px;
+                background: #fff;
+                margin:20px auto;
+            }
+
+.details h2{
+    text-align:center;
+    color:#0f172a;
+    margin-bottom:20px;
+}
+
+.details h3{
+    margin-top:15px;
+    margin-bottom:5px;
+    color:#333;
+    font-size:18px;
+}
+
+.details input,
+.details select{
+    width:100%;
+    padding:10px;
+    border:1px solid #bbb;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+    margin-bottom:10px;
+}
+.details select:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 5px rgba(37,99,235,.4);
+}
+
+.details label{
+    font-weight:bold;
+    display:block;
+    margin:12px 0 6px;
+}
+
+.details input[type="submit"]{
+    width:100%;
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:17px;
+    margin-top:15px;
+}
+
+.details input[type="submit"]:hover{
+    background:#1d4ed8;
+}
+.back{
+    font-weight:bold;
+    position:fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #2563eb;
+    color: white;
+    padding:12px 20px;
+    border-radius:50px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+        </style>
+    </head>
+<body>
+    <div class="container">
+        <h1>Add Students</h1>
+    </div>
+    <form class="details" method="POST" enctype="multipart/form-data">
+        {%  csrf_token %}
+        <h3>Student Full Name</h3>
+        <input type="text" placeholder="Enter Full Name" name="name"><br>
+        <h3>Email ID</h3>       
+        <input type="email" placeholder="Enter Email ID" name="email"><br>
+        <h3>Username</h3>       
+        <input type="text" placeholder="Enter Username" name="username"><br>
+        <h3>Password</h3>       
+        <input type="password" placeholder="Enter Password" name="password"><br>
+        <h3>College Name</h3>       
+        <input type="text" placeholder="Enter College Name" name="college"><br>
+        <h3>City Name</h3>       
+        <input type="text" placeholder="Enter City Name" name="city"><br>
+        <h3>Admission Date</h3>       
+        <input type="date" placeholder="Admission Date" name="jdate"><br>
+        <h3>Total Fees</h3>       
+        <input type="number" placeholder="Enter your fees" name="tfee" id="tf"><br>
+        <h3>Paid Fees</h3>       
+        <input type="number" placeholder="Enter your Paid fees" name="pfee" id="pf" ><br>
+        <h3>left Fees</h3>       
+        <input type="number" placeholder="Enter your Left fees" name="lfee" id="lf" oninput="fee()"><br>
+        <h3>Phone Number</h3>       
+        <input type="number" placeholder="Enter your contact number" name="phone"><br>
+        <h3>Technology</h3>
+        <select name="technology">
+            <option disable>select your course</option>
+            <option value="java">Java</option>
+            <option value="html">HTML</option>
+            <option value="python">Python</option>
+            <option value="css">CSS</option>
+        </select><br>
+         <label>Select Image:</label><br>
+
+        <input
+            type="file"
+            name="img"
+            accept="image/*"
+            required
+        ><br><br>
+
+        <input type="submit" value="submit">
+    </form>
+    <a href="{% url 'AdminHome' %}" class="back"> Back To Dashboard</a>
+    
+    <script>
+        function fee(){
+
+            let f=number(tf.value)-number(pf.value)
+            lf.value=f
+        }
+    </script>
+    {% if error == "no" %}
+    <script>
+        alter("data inserted successfully")
+        window.location ="{% url 'view_students' %}"
+
+    </script>
+
+    {% endif %}
+
+    {% if error == "yes" %}
+    <script>
+        alert("something went wrong")
+
+    </script>
+    {% endif %}
+</body>
+</html>

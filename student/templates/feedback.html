@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Document</title> 
+    <style>
+        body{
+            padding:0px;
+            background: linear-gradient(135deg,#eaf6ff, #d6efff);            
+        }
+        .Feedback{
+            padding: 70px;
+            margin-left: 500px ;
+            margin-right:600px;
+            margin-top:95px;
+            background:lightblue;
+            border-radius: 15px;
+        }
+        .info{
+            display:inline-block;
+            margin-left:-50px;
+            margin-top:-50px;
+        }
+        .input{
+            padding:14px 55px;
+            border-radius:  15px;
+            border:1px solid #38bdf8;
+        }
+        .btn{
+            background: #0b4963;
+            color:white;
+            text-align:center;
+            border-radius:15px;
+            padding:10px 120px;
+            border:1px solid #38bdf8;
+        }
+        .message{
+            width: 280px;
+            height: 90px;
+            text-align: center;
+            border-radius:15px;
+            border:1px solid #38bdf8;
+        }
+        h1{
+            color: darkblue;
+        }
+        textarea{
+            padding-top:20px;
+            padding-left:15px;
+        }
+        .back{
+    font-weight:bold;
+    position:fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #2563eb;
+    color: white;
+    padding:12px 20px;
+    border-radius:50px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+    </style>
+    </head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="Feedback">
+            <form class="info" method="POST" enctype="multipart/form-data">
+             {% csrf_token %}
+                <h1>Student Feedback</h1><br>
+                <h3>Name</h3>
+                <input type="text" name="name" placeholder="Enter Your Name" class="input"><br><br>
+                <h3>Email</h3>
+                <input type="text" name="email" placeholder="Enter Your Email" class="input"><br><br>
+                <h3>Message</h3>
+                <textarea placeholder="Write Your Message" class="message" name="message"></textarea><br><br>
+                <input type="submit" class="btn" >
+            </form>
+            <a href="{% url 'AdminHome' %}" class="back"> Back To Dashboard</a>
+        </div>
+    
+</body>
+</html>

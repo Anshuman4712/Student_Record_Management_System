@@ -1,0 +1,61 @@
+<!DOCTYPE>
+<html>
+    <head>
+        <title>Document</title>
+        <style>
+        body{
+            padding:0px;
+            background: lightgray;            
+        }
+        .login{
+            padding: 80px;
+            margin-left: 500px ;
+            margin-right:600px;
+            margin-top:95px;
+            background:white;
+        }
+        .info{
+            display:inline-block;
+            margin-left:-50px;
+            margin-top:-50px;
+        }
+        .input{
+            padding:14px 55px;
+        }
+        .input:hover{
+            background: #38bdf8;
+            transition:.3s;    
+        }
+        .btn{
+            background: #38bdf8;
+            text-align:center;
+            padding:10px 120px;
+        }
+    </style>
+    </head>
+    <body>
+        {% include 'navbar.html'%}
+        <div class="login">
+            <form class="info" method="POST">
+             {% csrf_token %}
+                <h1>Login</h1><br>
+                <h3>Email</h3>
+                <input type="text" name="email" placeholder="Enter Your Email" class="input"><br><br>
+                <h3>Password</h3>
+                <input type="Password" name="Password" placeholder="Enter Password" class="input"><br><br>
+                <input type="submit" class="btn" value="log in">
+            </form>
+        </div>
+        {% if error == "no" %}
+        <script>
+            alert("login succesfully")
+            window.location="{% url 'AdminHome' %}"
+        </script>
+        {% endif %}
+        {% if error == "yes" %}
+        <script>
+            alert("invalid user name or password")
+        </script>
+        {% endif %}
+    </body>
+</html>

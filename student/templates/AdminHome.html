@@ -1,0 +1,98 @@
+<!DOCTYPE>
+<html>
+    <head>
+        <title>Document</title> 
+        <style>
+            *{
+                margin:0;
+                padding:0;
+                box-sizing:border-box;
+                font-family: Arial;
+
+            }
+            body{
+                background:linear-gradient(135deg, #e0eafc ,#cdfef3);
+                min-height:100vh;
+                display:flex;
+                flex-direction:column ;
+            }
+            span{
+                background:linear-gradient(135deg, #2c3e50 ,#34495e);
+                color: #fff;
+                padding:25px;
+                text-align:center;
+                
+
+            }
+            .container{
+               display: grid;
+               grid-template-columns: repeat(3, 1fr);
+               gap: 30px;
+               justify-items: center;
+               padding: 40px;
+           }
+           .card{
+            width: 250px;
+            background: rgba(255,255,255,0.85);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease,box-shadow 0.3s ease;
+           }
+           .card:hover{
+            transform:  translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.50);
+           }
+           .card img{
+            width:70px
+           }
+           .card a{
+            display:inline-block;
+            text-decoration:none;
+            margin: 12px;
+            background:linear-gradient(135deg , #3498db, #2980b9);
+            color: #fff;
+            padding: 12px 15px;
+            font-weight: 600;
+           }
+        </style>
+    </head>
+<body>
+    <span>
+        <h1>Student Records Dasboard</h1>
+    </span>
+    <div class="container">
+        <div class="card">
+            <img src="https://img.icons8.com/?size=100&id=2HnyYObAxn8V&format=png&color=000000">
+            <h2>Add Student</h2>
+            <a href="{% url 'Add_student'  %}">Go </a>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/?size=100&id=46857&format=png&color=000000">
+            <h2>Veiw Student</h2>
+            <a href=" {% url 'view_students' %}">Go</a>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/?size=100&id=43165&format=png&color=000000">
+            <h2>Search Records</h2>
+            <a href="{% url 'search_stu' %}">Go</a>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/?size=100&id=PHYeD8D9DwGZ&format=png&color=000000">
+            <h2>Account</h2>
+            <a href="{% url 'change_password' %}">Go</a>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/?size=100&id=uVA8I3rgWfOs&format=png&color=000000">
+            <h2>LOG-OUT</h2>
+            <a href="{% url 'admin_logout' %}">Go</a>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/?size=100&id=78059&format=png&color=000000">
+            <h2>Veiw Feedback</h2>
+            <a href="{% url 'feedback' %}">Go</a>
+        </div>
+    </div>
+</body>
+</html>

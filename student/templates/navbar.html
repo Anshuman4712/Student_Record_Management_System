@@ -1,0 +1,91 @@
+<!DOCTYPE>
+<html>
+    <head>
+        <title>Document</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <style>
+            *{
+                margin:0;
+                padding:0;
+                box-sizing:border-box;
+                font-family:Arial, Helvetica, sans-serif
+            }
+            .logo img{
+                height:45px;
+            }
+            .navbar{
+                background: #1f2937;
+                position:stiky;
+                top:0;
+                z-index:10000;
+                box-shadow:0 3px 10px rgba(0,0,0,0.12)
+            }
+            .container{
+                width:90%;
+                margin:auto;
+                padding:15px 0px ;
+                display:flex;
+                align-item:center;
+            }
+            .logo{
+                display:flex;
+                align-item:center;
+                text-decoration:none;
+            }
+            .logo b{
+                color: #fff;
+                margin-left:10px;
+                font-size:22px;
+            }
+            .navbar ul{
+                list-style:none;
+            }
+            .navbar ul li{
+                display:inline-block;
+                margin-left:150px;
+            }
+            .navbar ul li a{
+                color: #fff;
+                text-decoration:none;
+                font-size:17px;
+                position:relative;
+            }
+            .navbar ul li a i{
+                margin-right: 8px;
+            }
+            .navbar ul li a:hover{
+                color: #38bdf8;
+            }
+            .navbar ul li a::after{
+                content:"";
+                position:absolute;
+                left:0;
+                bottom:-5px;
+                width:0;
+                background: #38bdf8;
+                transition: .3s;
+                height:2px;
+            } 
+            .navbar ul li a:hover::after{
+                width:100%;
+            }
+
+        </style>
+    </head>
+<body>
+    <div class="navbar">
+        <div class="container">
+            <a href="" class="logo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjIQ7NJrf0ozEZTolZzXEQq81jR8-Wz9VwztpJSGqpwO83k_9xIdpKf88h&s=10">
+                <b>Student Records</b>
+             </a>
+             <ul>
+                <li><a href="{%url 'home'%}"><i class="fa-solid fa-house"></i>Home</a></li>
+                <li><a href="{%url 'login' %}"><i class="fa-solid fa-arrow-right-to-bracket"></i>Login</a></li>
+                <li><a href="{%url 'about' %}"><i class="fa-solid fa-circle-info"></i>About</a></li>
+                <li><a href="{%url 'contact'%}"><i class="fa-solid fa-phone"></i>Contact</a></li>
+             </ul>
+        </div>
+    </div>
+</body>
+</html>
