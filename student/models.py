@@ -5,7 +5,7 @@ class Student(models.Model):
     name=models.CharField(max_length=30,null=True)
     email=models.CharField(max_length=30,null=True)
     username=models.CharField(max_length=30,unique=True,null=True)
-    password=models.CharField(max_length=30,unique=True,null=True)
+    password=models.CharField(max_length=30,null=True)
     college=models.CharField(max_length=30,null=True)
     city=models.CharField(max_length=30,null=True)
     jdate=models.CharField(max_length=30,null=True)
