@@ -150,26 +150,21 @@ def student_home(request):
     stu=Student.objects.get(id=sid)
     return render(request,"student_home.html",{'student':stu})
 
-def edit_profile(request,id):
+def edit_profile(request):
     if 'student_id' not in request.session:
         return redirect('login')
-    sid=request.session['student_id']
-    stu=Student.objects.get(id=sid)
-    d={"student":stu}
+    sid = request.session['student_id']
+    stu = Student.objects.get(id=sid)
 
-    #firstly get data from user input
-    data=Student.objects.get(id=id)
-    if request.method =="POST":
-        n=request.POST['fname']
-        e=request.POST['email']
-        c=request.POST['city']
-        p=request.POST['phone']
+    if request.method == "POST":
+        stu.name = request.POST['fname']
+        stu.email = request.POST['email']
+        stu.city = request.POST['city']
+        stu.phone = request.POST['phone']
+        stu.save()
+        return redirect('student_home')
 
-        data.fname=n,email=e,city=c,phone=p
-
-        #now you save can save data on  model you can se code edit_student
-
-    return render(request,"edit_profile.html",d)
+    return render(request, "edit_profile.html", {"student": stu})
 
 
 
