@@ -3,6 +3,9 @@ from django.contrib.auth import authenticate,login,logout
 from django.contrib.auth.models import User, auth
 from .models import Student
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
+from reportlab.pdfgen import canvas
+from datetime import datetime
 
 # Create your views here.
 
@@ -165,6 +168,84 @@ def edit_profile(request):
         return redirect('student_home')
 
     return render(request, "edit_profile.html", {"student": stu})
+
+
+def fee_details(request):
+    sid = request.session.get('student_id')
+    if sid is None:
+        return redirect('login')
+    stu = Student.objects.get(id=sid)
+    return render(request, "fee_details.html", {"student": stu})
+
+
+
+def fee_receipt(request):
+    sid=request.session.get('student_id')
+    if sid is None:
+        return redirect('login')
+    stu=Student.objects.get(id=sid)
+
+    response=HttpResponse(content_type='application/pdf')
+    response['Content-Disposition']='attachment;filename="FeeReceipt.pdf"'
+
+    pdf=canvas.Canvas(response)
+    #Heading 
+    pdf.setTitle("Student Fee Receipt")
+    pdf.setFont("Helvetica-Bold",22)
+    pdf.drawString(140,800,"Student Records System")
+
+    pdf.setFont("Helvetica",13)
+    pdf.drawString(180,780,"STUDENT FEE RECEIPT")
+    pdf.line(40,765,550,765)
+
+    #Receipt details
+    receipt_no="SRM" +str(stu.id).zfill(4)
+    #SRM0007
+    pdf.setFont("Helvetica",12)
+    pdf.drawString(50,740,"Receipt No :" + receipt_no)
+
+    pdf.drawString(350,740,"Date :"+datetime.now().strftime("%d-%m-%y"))
+    pdf.line(40,725,550,725)
+
+    #student details
+    pdf.setFont("Helvetica-Bold",14)
+    pdf.drawString(50,700,"Student Details")
+
+    pdf.setFont("Helvetica",12)
+    pdf.drawString(50,670,"Name :" +str(stu.name))
+    pdf.drawString(50,645,"Email :"+str(stu.email))
+    pdf.drawString(50,620,"Phone :"+str(stu.phone))
+    pdf.drawString(50,595,"College :"+str(stu.college))
+    pdf.drawString(50,570,"Course :"+str(stu.technology))
+
+    pdf.line(40,545,550,545)
+
+    #fee deatails
+    pdf.setFont("Helvetica-Bold",14)
+    pdf.drawString(50,520,"Fee Details")
+
+    pdf.setFont("Helvetica",12)
+    pdf.drawString(50,490,"Total Fee")
+    pdf.drawString(250,490,"Rs" +str(stu.tfee))
+    pdf.drawString(50,465,"Paid Fee")
+    pdf.drawString(250,465,"Rs" +str(stu.pfee))
+    pdf.drawString(50,440,"Remaning Fee")
+    pdf.drawString(250,440,"Rs" +str(stu.lfee))
+
+    pdf.line(40,410,550,410)
+
+    #footer
+    pdf.setFont("Helvetica",11)
+    pdf.drawString(50,380,"This is a Computer geberated fee receipt")
+
+    pdf.setFont("Helvetica",11)
+    pdf.drawString(395,140,"Authorized Signature")
+
+
+
+
+    pdf.save()
+    return response;
 
 
 
