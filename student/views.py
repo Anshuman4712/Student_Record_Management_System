@@ -248,6 +248,27 @@ def fee_receipt(request):
     return response;
 
 
+def user_change_password(request):
+    return render(request,"user_change_password.html")
+
+def user_update_password(request):
+    sid=request.session.get('student_id')
+    if sid is None:
+        return redirect('login')
+    stu=Student.objects.get(id=sid) 
+    error=""
+    if request.method == "POST":
+        old_password=request.POST['old_password']
+        new_password=request.POST['new_password']
+        if stu.password != old_password:
+            error="Current Password is incorrect"
+        else:
+            stu.password=new_password
+            stu.save()
+            error="done"
+
+    return render(request,"user_change_password.html",{'error':error})
+
 
 
 

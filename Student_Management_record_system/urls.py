@@ -42,6 +42,9 @@ urlpatterns = [
     path("edit_profile",edit_profile,name="edit_profile"),
     path('fee_details', fee_details, name='fee_details'),
     path('fee_receipt',fee_receipt,name='fee_receipt'),
+    path("user_change_password",user_change_password,name="user_change_password"),
+    path("user_update_password",user_update_password,name="user_update_password"),
+
 
 ]
 urlpatterns+=static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
